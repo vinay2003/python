@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Risk Prediction System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS for layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Glassmorphism Card -->
+        <div class="prediction-card glass-panel fade-in-up">
+            <div class="card-header-custom">
+                <div class="icon-container mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-cloud-rain" viewBox="0 0 16 16">
+                      <path d="M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317zm3 0a.5.5 0 0 1 .316.633l-1 3a.5.5 0 0 1-.948-.316l1-3a.5.5 0 0 1 .632-.317zm3 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317zm3 0a.5.5 0 0 1 .316.633l-1 3a.5.5 0 1 1-.948-.316l1-3a.5.5 0 0 1 .632-.317zm.247-6.998a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973zM8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4.002 4.002 0 0 1 8.5 2z"/>
+                    </svg>
+                </div>
+                <h1 class="card-title">Flood Risk Prediction</h1>
+                <p class="card-subtitle">AI-Powered Early Warning System</p>
+            </div>
+            
+            <form action="{{ url_for('predict') }}" method="post" class="mt-4">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group custom-input-group">
+                            <label for="annual_rainfall" class="form-label">Annual Rainfall (mm)</label>
+                            <input type="number" step="0.1" class="form-control custom-input" id="annual_rainfall" name="annual_rainfall" required placeholder="e.g. 1500">
+                            <div class="input-focus-bg"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group custom-input-group">
+                            <label for="seasonal_rainfall" class="form-label">Seasonal Rainfall (mm)</label>
+                            <input type="number" step="0.1" class="form-control custom-input" id="seasonal_rainfall" name="seasonal_rainfall" required placeholder="e.g. 800">
+                            <div class="input-focus-bg"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group custom-input-group">
+                            <label for="cloud_visibility" class="form-label">Cloud Visibility (0-10)</label>
+                            <input type="number" step="0.1" min="0" max="10" class="form-control custom-input" id="cloud_visibility" name="cloud_visibility" required placeholder="e.g. 4.5">
+                            <div class="input-focus-bg"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group custom-input-group">
+                            <label for="humidity" class="form-label">Humidity (%)</label>
+                            <input type="number" step="0.1" min="0" max="100" class="form-control custom-input" id="humidity" name="humidity" required placeholder="e.g. 85">
+                            <div class="input-focus-bg"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-predict pulse-animation">
+                        <span>Analyse Risk</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right ml-2" viewBox="0 0 16 16" style="margin-left: 8px;">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer-text mt-4 text-center fade-in-up" style="animation-delay: 0.2s;">
+            <p>Providing timely predictions for disaster response and evacuation planning.</p>
+        </div>
+    </div>
+</body>
+</html>
